@@ -1,0 +1,23 @@
+/**
+global section
+ */
+@import "bootstrap/scss/bootstrap";
+@import "common/variables";
+
+/**
+UI elements section
+ */
+@import "ui.elements";
+
+/**
+Components section
+ */
+@import "navbar";
+@import "registration";
+@import "disk";
+@import "uploader";
+
+/**
+ App global section
+ */
+@import "app";

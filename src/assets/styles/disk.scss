@@ -1,0 +1,247 @@
+@import "common/variables";
+
+.drop-area {
+  width: calc(100vw - 40px);
+  height: calc(100vh - 50px - 40px);
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  border: 3px dashed $primary-color;
+}
+
+.disk {
+
+  .search-files{
+    max-width: 200px;
+    margin-left: auto;
+    margin-top: 20px;
+  }
+  .view{
+    .selected{
+      color:$primary-color;
+    }
+    margin-top: 20px;
+    div{
+      .fa{
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 36px;
+      }
+      vertical-align: middle;
+    }
+    div:nth-child(n+2){
+      margin-left: 20px;
+    }
+  }
+
+  &__btns {
+    line-height: 20px;
+
+    .fa {
+      color: $primary-second-color;
+    }
+
+    .back-btn {
+      line-height: 32px;
+      cursor: pointer;
+    }
+
+    .create-dir {
+      line-height: 32px;
+      cursor: pointer;
+    }
+
+    .create-file {
+      cursor: pointer;
+      padding: 5px;
+      border: 1px dashed $primary-color;
+    }
+
+    margin-top: 10px;
+    padding: 5px 5px 15px;
+    border-bottom: 1px solid $hr-color;
+  }
+
+  .file-list_plate{
+    margin-top: 20px;
+    &__body {
+      &_file_plate {
+        img{
+          max-width: 48px;
+          max-height: 48px;
+        }
+        text-align: center;
+        cursor: pointer;
+        padding: 5px;
+        .fa {
+          font-size: 48px;
+        }
+        .fa-folder {
+          color: #ecc706;
+        }
+        .name{
+          font-size: 12px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+      }
+
+      @media screen and (min-width: 576px) {
+        &_file_plate:hover {
+          background-color: $hr-color;
+        }
+      }
+    }
+  }
+
+  .file-list {
+    margin-top: 20px;
+
+    &__header {
+      -webkit-touch-callout: none; /* iOS Safari */
+      -webkit-user-select: none; /* Safari */
+      -khtml-user-select: none; /* Konqueror HTML */
+      -moz-user-select: none; /* Old versions of Firefox */
+      -ms-user-select: none; /* Internet Explorer/Edge */
+      user-select: none;
+      /* Non-prefixed version, currently
+                                       supported by Chrome, Edge, Opera and Firefox */
+
+      padding: 10px 10px 10px 15px;
+      background-color: white;
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+      min-height: 40px;
+      line-height: 20px;
+      border-bottom: 1px solid $hr-color;
+
+      .fa-file-o {
+        font-size: 20px;
+      }
+
+      .sort-field {
+        cursor: pointer;
+
+        .fa-sort,
+        .fa-sort-desc,
+        .fa-sort-asc {
+          color: $primary-color;
+        }
+
+      }
+    }
+    &__not-found{
+      text-align: center;
+    }
+
+    &__body {
+      padding: 0;
+      background-color: white;
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+
+      .file-enter-active {
+        animation: file-enter 500ms forwards;
+      }
+
+      @keyframes file-enter {
+        0% {
+          opacity: 0;
+          transform: translateY(-50%);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      &_file {
+        .name-file{
+          div{
+            display: inline-flex;
+          }
+          display: inline-block;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+        .fa {
+          font-size: 20px;
+        }
+
+        cursor: pointer;
+
+        .fa-folder {
+          color: #ecc706;
+        }
+
+        padding: 10px 25px;
+        border-bottom: 1px solid $hr-color;
+
+        .date {
+          display: none;
+        }
+
+        .size {
+          display: none;
+        }
+
+        @media screen and (min-width: 576px) {
+          .date {
+            display: block;
+          }
+          .size {
+            display: block;
+          }
+        }
+
+        .btn-download-block {
+          display: none;
+        }
+
+        .btn-delete-block {
+          display: none;
+        }
+      }
+
+      &_file:hover {
+        background-color: $hr-color;
+
+        .btn-download-block {
+          display: block;
+        }
+
+        .btn-delete-block {
+          display: block;
+        }
+
+        .btn-download {
+          color: $primary-color;
+        }
+
+        .btn-download:hover {
+          color: $primary-color-hover;
+        }
+
+        .btn-delete {
+          color: $danger-color;
+        }
+
+        .btn-delete:hover {
+          color: $danger-color-hover;
+        }
+
+        .date {
+          display: none;
+        }
+
+        .size {
+          display: none;
+        }
+      }
+    }
+  }
+}

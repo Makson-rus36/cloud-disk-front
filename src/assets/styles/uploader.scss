@@ -1,0 +1,77 @@
+@import "common/variables";
+
+.uploader {
+  background-color: white;
+  border: 1px solid $border-color;
+  border-radius: 3px;
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  min-width: 200px;
+  width: 300px;
+  max-width: 300px;
+  min-height: 60px;
+  max-height: 300px;
+  overflow-y: auto;
+  &__header {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    display: flex;
+    border-bottom: 1px solid $border-color;
+    &_title{
+    }
+    &_close{
+      .fa-close{
+        cursor: pointer;
+      }
+      .fa-close:hover{
+        color: $danger-color;
+      }
+      cursor: pointer;
+    }
+  }
+  &__body{
+    &_file{
+      display: flex;
+      .name{
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .fa-close{
+        cursor: pointer;
+      }
+      .fa-close:hover{
+        color: $danger-color;
+      }
+      .progress_upload{
+        progress{
+          border: 0;
+          vertical-align: middle;
+          width: 100%;
+          border-radius: 3px;
+          height: 14px;
+        }
+        progress::-webkit-progress-bar {
+          border: 0;
+          border-radius: 3px;
+          height: 14px;
+          background-color: $hr-color;
+        }
+
+        progress::-webkit-progress-value {
+          border: 0;
+          height: 14px;
+          background-color: $primary-color;
+          border-radius: 3px;
+        }
+
+        progress::-moz-progress-bar {
+          height: 14px;
+          background-color: $primary-color;
+          border-radius: 3px;
+        }
+      }
+    }
+  }
+}

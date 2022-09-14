@@ -1,0 +1,18 @@
+.registration{
+  margin-top: 200px;
+  @media screen and (max-width: 576px) {
+    margin-top: 50px;
+  }
+  &__form{
+    border-radius: 3px;
+    box-shadow: 0 0 10px #bebebe;
+    padding: 20px;
+    min-width: 300px;
+    max-width: 400px;
+    min-height: 100px;
+    background-color: white;
+    &__title{
+      font-size: 20px;
+    }
+  }
+}

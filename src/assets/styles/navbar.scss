@@ -1,0 +1,21 @@
+@import "common/variables";
+
+.navbar_custom{
+  background-color: #fff;
+  height: 50px;
+  font-size: 18px;
+  line-height: 50px;
+  &__login{
+    cursor: pointer;
+  }
+  &__registration{
+    cursor: pointer;
+  }
+  &__logo{
+    cursor: pointer;
+    display: flex;
+    .fa{
+      color: $primary-color;
+    }
+  }
+}
