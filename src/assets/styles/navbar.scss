@@ -1,21 +1,110 @@
 @import "common/variables";
 
-.navbar_custom{
+.navbar_custom {
   background-color: #fff;
   height: 50px;
   font-size: 18px;
   line-height: 50px;
-  &__login{
+
+  .avatar-null {
+    color: $primary-color;
+    cursor: pointer;
+    font-size: 32px;
+    line-height: 50px;
+  }
+
+
+  .avatar-null:hover {
+    color: $primary-color-hover;
+  }
+
+  &__login {
     cursor: pointer;
   }
-  &__registration{
+
+  &__registration {
     cursor: pointer;
   }
-  &__logo{
+
+  .small-text {
+    font-size: 14px;
+  }
+
+  &__logo {
     cursor: pointer;
     display: flex;
-    .fa{
+
+    .fa {
       color: $primary-color;
     }
+  }
+}
+
+.dropdown-profile {
+  button {
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .btn-secondary:hover {
+    background-color: transparent;
+  }
+
+  .dropdown-menu-right {
+    top: 10px;
+    right: 0;
+    left: auto;
+  }
+
+  .dropdown-menu {
+    margin-top: 9px;
+    padding: 0;
+    border: none;
+  }
+  .dropdown-menu:active{
+    border: none;
+  }
+  .dropdown-item{
+    cursor: default;
+  }
+  .dropdown-item:active{
+    color: $primary-text-color;
+    background-color: transparent;
+  }
+}
+
+.modal-profile {
+  background-color: #fff;
+  border: 1px solid $border-color-light;
+  border-radius: 3px;
+  min-width: 300px;
+  margin-left: auto;
+  max-width: 300px;
+  min-height: 100px;
+  .info-block {
+    line-height: 16px;
+    .email {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 16px;
+      font-size: 14px;
+    }
+
+    .link {
+      cursor: pointer;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 16px;
+      font-size: 14px;
+      color: $primary-color;
+      text-decoration: underline;
+    }
+  }
+
+  .row:last-child {
+    height: 18px;
   }
 }

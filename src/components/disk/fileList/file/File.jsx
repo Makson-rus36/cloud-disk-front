@@ -6,10 +6,11 @@ import {useDispatch, useSelector} from "react-redux";
 import {pushToStack, setCurrentDir} from "../../../../reducers/fileReducer";
 import {deleteFile, downloadFile, preview} from "../../../../actions/file";
 import {API} from "../../../../utils/api";
+import {cloneDeep} from "lodash";
 
 const File = (props) => {
     const dispatch = useDispatch()
-    const userId = useSelector(state => state.user.currentUser.id)
+    const userId = useSelector(state => state.app.currentUser)
     const currentDir = useSelector(state => state.files.currentDir)
     const [image, setImage] = useState("")
 
@@ -28,6 +29,17 @@ const File = (props) => {
         }
     }
 
+    const getComponentForSelect = (id) =>{
+        if(props.selectedFiles.find(value => value===id)){
+            return (
+                <span><FontAwesome id={"check-circle"}/></span>
+            )
+        }
+        return (
+            <span><FontAwesome id={"circle-o"}/></span>
+        )
+    }
+
     function downloadClickHandler(e) {
         e.stopPropagation()
         downloadFile({
@@ -42,8 +54,7 @@ const File = (props) => {
     }
 
     if (props.plate) {
-        return (
-            <div className="file-list_plate__body_file_plate" onClick={() => {
+        return (<div className="file-list_plate__body_file_plate" onClick={() => {
                 openDirHandler()
             }}>
                 {["png", "svg", "jpg"].includes(props.type) === false ?
@@ -71,6 +82,12 @@ const File = (props) => {
         }}>
             <Row>
                 <Col xs={12} md={8} className="text-start px-0 name-file">
+                    <span onClick={(event)=>{
+                        event.stopPropagation()
+                        props.onSelectFile(props._id)
+                    }}>
+                        {getComponentForSelect(props._id)}
+                    </span>
                     <FontAwesome className="me-2" id={props.type === "dir" ? 'folder' : 'file-text-o'}/> {props.name}
                 </Col>
                 <Col className="text-end px-0 date" md={2}>{props.date.split("T")[0]}</Col>
@@ -86,6 +103,8 @@ const File = (props) => {
 };
 
 File.propTypes = {
+    selectedComponent: PropTypes.any,
+    onSelectFile: PropTypes.func,
     _id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     name: PropTypes.string,
     type: PropTypes.string,

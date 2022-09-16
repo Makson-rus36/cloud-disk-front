@@ -50,6 +50,7 @@ function App() {
                     <Routes>
                         <Route path={URL_ROUTES.HOME} element={<Home/>}/>
                         <Route exact path={URL_ROUTES.DISK} element={<PageDisk/>}/>
+                        <Route exact path={`${URL_ROUTES.PUBLIC_DISK}/:id`} element={<PageDisk/>}/>
                         <Route path='*' element={<NotFound/>}/>
                     </Routes>
                 }

@@ -9,12 +9,21 @@ import {CSSTransition, TransitionGroup} from "react-transition-group";
 import PropTypes from "prop-types";
 
 const FileList = (props) => {
-    const {sort, onChangeSort} = props
+    const {sort, onChangeSort, selectedFiles, onSelectFiles, onUnselectFiles} = props
     const sortDirection = {
         "-1": "sort-desc",
         "1": "sort-asc"
     }
+
+    useEffect(() => {
+        if (selectedFiles.length === 0)
+            setSelectAll(false)
+        else
+            setSelectAll(true)
+    }, [selectedFiles])
+
     const fileView = useSelector(state => state.files.view)
+    const [selectAll, setSelectAll] = useState(false)
 
     if (fileView === "PLATE_VIEW") {
         return (
@@ -45,6 +54,27 @@ const FileList = (props) => {
         )
     }
 
+
+    const getComponentForSelect = (file) => {
+        if (selectAll === true) {
+            return (
+                <span><FontAwesome id={"check-circle"}/></span>
+            )
+        }
+        if (file && selectedFiles.find(value => value === file.id)) {
+            return (
+                <span><FontAwesome id={"check-circle"}/></span>
+            )
+        }
+        return (
+            <span><FontAwesome id={"circle-o"}/></span>
+        )
+    }
+
+    function onSelectAllHandler() {
+        onSelectFiles(0, true)
+    }
+
     return (
         <div className="file-list">
             <Row>
@@ -52,7 +82,8 @@ const FileList = (props) => {
                     <div className="file-list__header">
                         <Row>
                             <Col xs={12} md={8} className="d-flex">
-                            <span className="d-flex sort-field text-start" onClick={() => onChangeSort("name")}>
+                                <span onClick={() => onSelectAllHandler()}>{getComponentForSelect()}</span>
+                                <span className="d-flex sort-field text-start" onClick={() => onChangeSort("name")}>
                                 <FontAwesome className="me-2" id={"file-o"}/> Название
                                 <FontAwesome className="ms-1"
                                              id={sort.name === "name" ? sortDirection[sort.sortDirection] : "sort"}/>
@@ -96,6 +127,8 @@ const FileList = (props) => {
                                             exit={false}
                                         >
                                             <File
+                                                onSelectFile={onSelectFiles}
+                                                selectedFiles={selectedFiles}
                                                 _id={file._id}
                                                 name={file.name}
                                                 type={file.type}
@@ -118,6 +151,8 @@ const FileList = (props) => {
 
 FileList.propTypes =
     {
+        selectedFiles: PropTypes.array,
+        onSelectFiles: PropTypes.func,
         onChangeSort: PropTypes.func,
         sort: PropTypes.object,
         files: PropTypes.array,
