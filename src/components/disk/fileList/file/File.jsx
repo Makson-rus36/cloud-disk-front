@@ -92,11 +92,15 @@ const File = (props) => {
                 </Col>
                 <Col className="text-end px-0 date" md={2}>{props.date.split("T")[0]}</Col>
                 <Col className="text-end px-0 size" md={2}>{props.size}</Col>
-                <Col className="text-end px-0 btn-download-block" md={2}>{props.type !== "dir" ?
-                    <FontAwesome onClick={(e) => downloadClickHandler(e)} className="btn-download"
-                                 id="download"/> : ""}</Col>
-                <Col className="text-end px-0 btn-delete-block" md={2}><FontAwesome
-                    onClick={(e) => deleteClickHandler(e)} className="btn-delete" id="trash"/></Col>
+                {userId === props.owner &&
+                    <Col className="text-end px-0 btn-download-block" md={2}>{props.type !== "dir" ?
+                        <FontAwesome onClick={(e) => downloadClickHandler(e)} className="btn-download"
+                                     id="download"/> : ""}</Col>
+                }
+                {userId === props.owner &&
+                    <Col className="text-end px-0 btn-delete-block" md={2}><FontAwesome
+                        onClick={(e) => deleteClickHandler(e)} className="btn-delete" id="trash"/></Col>
+                }
             </Row>
         </div>
     );
@@ -110,6 +114,7 @@ File.propTypes = {
     type: PropTypes.string,
     size: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     date: PropTypes.string,
+    owner: PropTypes.object,
 }
 
 

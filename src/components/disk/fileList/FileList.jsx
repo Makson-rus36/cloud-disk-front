@@ -133,6 +133,7 @@ const FileList = (props) => {
                                                 name={file.name}
                                                 type={file.type}
                                                 date={file.date}
+                                                owner={file.user}
                                                 size={formatSize(file.size)}
 
                                             />

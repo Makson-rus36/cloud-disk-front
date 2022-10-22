@@ -17,7 +17,7 @@ import {value} from "lodash/seq";
 const PageDisk = () => {
     const [showCreateDir, setShowCreateDir] = useState(false)
     const dispatch = useDispatch()
-    const location = useLocation()
+
     const fileView = useSelector(state => state.files.view)
     const debounceFn = useCallback(_debounce(handleDebounceFn, 500), []);
     const loader = useSelector(state => state.app.loader)
@@ -28,6 +28,8 @@ const PageDisk = () => {
     const currentDir = useSelector(state => state.files.currentDir)
     const dirStack = useSelector(state => state.files.dirStack)
     const [dragEnter, setDragEnter] = useState(false)
+    const isPublic = useSelector(state => state.app.isPublic)
+    const location = useLocation()
     const [sort, setSort] = useState({
         name: "type",
         sortDirection: "1"
@@ -35,11 +37,11 @@ const PageDisk = () => {
     const [search, setSearchText] = useState("")
 
     useEffect(() => {
-        alert(location.pathname.includes("/public"))
-    }, [])
-
-    useEffect(() => {
-        dispatch(getFiles(currentDir, sort, search))
+        if (isPublic === false)
+            dispatch(getFiles(currentDir, sort, search))
+        else {
+            const publicId = location.pathname.split("/public/")[1]
+        }
     }, [currentDir, sort, user])
 
     function createDirHandler() {
@@ -117,13 +119,13 @@ const PageDisk = () => {
 
     }
 
-    function onSelectFileChange(file=0, isAll=false) {
-        if (isAll===true) {
-            if(selectFiles.length === files.length){
+    function onSelectFileChange(file = 0, isAll = false) {
+        if (isAll === true) {
+            if (selectFiles.length === files.length) {
                 setSelectFiles([])
-            }else{
+            } else {
                 let arr = []
-                files.map(value=>{
+                files.map(value => {
                     arr.push(value._id)
                 })
                 setSelectFiles(arr)
@@ -167,18 +169,26 @@ const PageDisk = () => {
                                                 <div onClick={() => backClickHandler()}><FontAwesome id="arrow-left"/>
                                                 </div>
                                             </Col>
-                                            <Col xs={"auto"}>
-                                                <div onClick={() => createDirHandler()} className="d-flex create-dir">
-                                                    <FontAwesome className="me-1 " id="folder-o"/>Создать папку
-                                                </div>
-                                            </Col>
-                                            <Col xs={"auto"} className="d-flex">
-                                                <input multiple={true} onChange={(event) => uploadFileHandler(event)}
-                                                       type="file" id={"file-upload"} className="d-none"/>
-                                                <label htmlFor="file-upload" className="create-file d-flex"><FontAwesome
-                                                    className="me-1 " id="file-o"/>Загрузить файл</label>
-                                            </Col>
-                                            {selectFiles.length > 0 &&
+                                            {isPublic === false &&
+                                                <Col xs={"auto"}>
+                                                    <div onClick={() => createDirHandler()}
+                                                         className="d-flex create-dir">
+                                                        <FontAwesome className="me-1 " id="folder-o"/>Создать папку
+                                                    </div>
+                                                </Col>
+                                            }
+                                            {isPublic === false &&
+                                                <Col xs={"auto"} className="d-flex">
+                                                    <input multiple={true}
+                                                           onChange={(event) => uploadFileHandler(event)}
+                                                           type="file" id={"file-upload"} className="d-none"/>
+                                                    <label htmlFor="file-upload"
+                                                           className="create-file d-flex"><FontAwesome
+                                                        className="me-1 " id="file-o"/>Загрузить файл</label>
+                                                </Col>
+                                            }
+                                            {isPublic === false &&
+                                                selectFiles.length > 0 &&
                                                 <Col xs={"auto"} className="d-flex">
                                                     <FontAwesome id={"share"}/> Поделиться
                                                 </Col>
