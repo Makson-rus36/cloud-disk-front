@@ -26,7 +26,8 @@ function App() {
 
     useEffect(() => {
         const isPublic = window.location.pathname.includes("/public")
-        dispatch(setPublic(isPublic))
+        const linkId = isPublic?window.location.pathname.split("/public/")[1]:0
+        dispatch(setPublic(isPublic, linkId))
     }, [window.location.pathname])
 
     return (
@@ -57,7 +58,7 @@ function App() {
                     <Routes>
                         <Route path={URL_ROUTES.HOME} element={<Home/>}/>
                         <Route exact path={URL_ROUTES.DISK} element={<PageDisk/>}/>
-                        <Route exact path={`${URL_ROUTES.PUBLIC_DISK}/:id`} element={<PageDiskPublic/>}/>
+                        <Route exact path={`${URL_ROUTES.PUBLIC_DISK}/:id`} element={<PageDisk/>}/>
                         <Route path='*' element={<NotFound/>}/>
                     </Routes>
                 }

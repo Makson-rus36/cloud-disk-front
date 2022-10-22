@@ -29,6 +29,7 @@ const PageDisk = () => {
     const dirStack = useSelector(state => state.files.dirStack)
     const [dragEnter, setDragEnter] = useState(false)
     const isPublic = useSelector(state => state.app.isPublic)
+    const linkId = useSelector(state => state.app.linkId)
     const location = useLocation()
     const [sort, setSort] = useState({
         name: "type",
@@ -37,19 +38,15 @@ const PageDisk = () => {
     const [search, setSearchText] = useState("")
 
     useEffect(() => {
-        if (isPublic === false)
-            dispatch(getFiles(currentDir, sort, search))
-        else {
-            const publicId = location.pathname.split("/public/")[1]
-        }
-    }, [currentDir, sort, user])
+            dispatch(getFiles(currentDir, sort, search, isPublic, linkId))
+    }, [currentDir, sort, user, isPublic, linkId])
 
     function createDirHandler() {
         setShowCreateDir(!showCreateDir)
     }
 
     function handleDebounceFn(dir, sort, inputValue) {
-        dispatch(getFiles(dir, sort, inputValue))
+        dispatch(getFiles(dir, sort, inputValue, isPublic, linkId))
     }
 
     function closePopup() {

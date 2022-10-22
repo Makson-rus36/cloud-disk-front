@@ -15,6 +15,7 @@ export const API = {
     },
     FILES:{
         FETCH_FILES:(params={})=>`${API.BASE}/files?${params.parent?`parent=${params.parent}`:''}${params.parent?'&':''}${params.sort?`sort=${params.sort}&sortDirection=${params.sortDirection}&`:''}${params.search.length>0?`search=${params.search}`:''}`,
+        FETCH_FILES_PUBLIC:(params={})=>`${API.BASE}/files/get-public?linkId=${params.linkId}&${params.parent?`parent=${params.parent}`:''}${params.parent?'&':''}${params.sort?`sort=${params.sort}&sortDirection=${params.sortDirection}&`:''}${params.search.length>0?`search=${params.search}`:''}`,
         CREATE_DIR:(params={})=>`${API.BASE}/files`,
         UPLOAD_FILE:(params={})=>`${API.BASE}/files/upload`,
         DOWNLOAD_FILE:(params={})=>`${API.BASE}/files/download?id=${params.id}`,

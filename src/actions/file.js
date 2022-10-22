@@ -9,15 +9,27 @@ import {hideLoader, showLoader} from "../reducers/appReducer";
 const FILE = "file"
 const FOLDER = "dir"
 
-export function getFiles(dirId, sort, search) {
+export function getFiles(dirId, sort, search, isPublic, linkId) {
     return async dispatch => {
         dispatch(showLoader())
-        return axios.get(API.FILES.FETCH_FILES({
-            parent: dirId,
-            sort: sort.name,
-            sortDirection: sort.sortDirection,
-            search: search
-        }), {headers: getAuth()})
+        let url = ""
+        if(isPublic===true){
+            url = API.FILES.FETCH_FILES_PUBLIC({
+                parent: dirId,
+                sort: sort.name,
+                sortDirection: sort.sortDirection,
+                search: search,
+                linkId: linkId
+            })
+        }else{
+            url = API.FILES.FETCH_FILES({
+                parent: dirId,
+                sort: sort.name,
+                sortDirection: sort.sortDirection,
+                search: search
+            })
+        }
+        return axios.get(url, {headers: getAuth()})
             .then(value => {
                 dispatch(setFiles(value.data))
             }).finally(f=>{
