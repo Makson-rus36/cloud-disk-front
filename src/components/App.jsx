@@ -1,5 +1,5 @@
 import Navbar from "./navbar/Navbar";
-import {BrowserRouter, Route, Routes} from "react-router-dom";
+import {BrowserRouter, Route, Routes, useLocation} from "react-router-dom";
 import Registration from "./auth/registration/Registration";
 import Login from "./auth/login/Login";
 import {URL_ROUTES} from "../utils/routes";
@@ -11,6 +11,8 @@ import NotFound from "./pages/NotFound";
 import PageDisk from "./pages/PageDisk";
 import {Alert} from "reactstrap";
 import {FlashStatuses} from "./common/FlashStatuses";
+import {setPublic} from "../reducers/appReducer";
+import PageDiskPublic from "./pages/PageDiskPublic";
 
 function App() {
     const isAuth = useSelector(state => state.user.isAuth)
@@ -21,6 +23,11 @@ function App() {
         console.log("INIT")
         dispatch(check_auth())
     }, [])
+
+    useEffect(() => {
+        const isPublic = window.location.pathname.includes("/public")
+        dispatch(setPublic(isPublic))
+    }, [window.location.pathname])
 
     return (
         <BrowserRouter>
@@ -50,6 +57,7 @@ function App() {
                     <Routes>
                         <Route path={URL_ROUTES.HOME} element={<Home/>}/>
                         <Route exact path={URL_ROUTES.DISK} element={<PageDisk/>}/>
+                        <Route exact path={`${URL_ROUTES.PUBLIC_DISK}/:id`} element={<PageDiskPublic/>}/>
                         <Route path='*' element={<NotFound/>}/>
                     </Routes>
                 }

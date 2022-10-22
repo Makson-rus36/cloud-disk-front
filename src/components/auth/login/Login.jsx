@@ -7,6 +7,7 @@ import {useDispatch} from "react-redux";
 import {setUser} from "../../../reducers/userReducer";
 import {useNavigate} from "react-router-dom";
 import {URL_ROUTES} from "../../../utils/routes";
+import {updateUser} from "../../../reducers/appReducer";
 
 
 const Login = (props) => {
@@ -27,6 +28,7 @@ const Login = (props) => {
     const loginResult=async ()=>{
         login(email, password).then(value => {
             dispatch(setUser(value.data.user))
+            dispatch(updateUser(value.data.user.id))
             localStorage.setItem("token", value.data.token)
             navigate(URL_ROUTES.DISK)
         }).catch(error=>{
