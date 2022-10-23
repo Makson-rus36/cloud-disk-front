@@ -51,6 +51,7 @@ function App() {
                     <Routes>
                         <Route path={URL_ROUTES.REGISTRATION} element={<Registration/>}/>
                         <Route path={URL_ROUTES.LOGIN} element={<Login/>}/>
+                        <Route exact path={`${URL_ROUTES.PUBLIC_DISK}/:id`} element={<PageDisk isShowNavbar={false}/>}/>
                         <Route path='*' element={<NotFound/>}/>
                     </Routes>
                 }

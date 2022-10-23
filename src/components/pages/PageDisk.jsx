@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import Page from "./Page";
 import {useDispatch, useSelector} from "react-redux";
-import {createDir, getFiles, uploadFile} from "../../actions/file";
+import {createDir, downloadPublicFolder, getFiles, uploadFile} from "../../actions/file";
 import {Col, Container, Row} from "reactstrap";
 import FontAwesome from "../common/FontAwesome";
 import FileList from "../disk/fileList/FileList";
@@ -11,11 +11,15 @@ import Uploader from "../disk/uploader/Uploader";
 import Input from "../common/Input";
 import _debounce from 'lodash/debounce';
 import {useLocation} from "react-router-dom";
+import b64ToBlob from "b64-to-blob";
+import fileSaver from "file-saver";
 import {value} from "lodash/seq";
+import NewShareFilesPopup from "../disk/NewShareFilesPopup";
 
 
-const PageDisk = () => {
+const PageDisk = (props) => {
     const [showCreateDir, setShowCreateDir] = useState(false)
+    const [showShareFiles, setShowShareFiles] = useState(false)
     const dispatch = useDispatch()
 
     const fileView = useSelector(state => state.files.view)
@@ -45,12 +49,20 @@ const PageDisk = () => {
         setShowCreateDir(!showCreateDir)
     }
 
+    function showShareModal(){
+        setShowShareFiles(!showShareFiles)
+    }
+
     function handleDebounceFn(dir, sort, inputValue) {
         dispatch(getFiles(dir, sort, inputValue, isPublic, linkId))
     }
 
     function closePopup() {
         setShowCreateDir(!showCreateDir)
+    }
+
+    function closeShareModal(){
+        setShowShareFiles(!showShareFiles)
     }
 
     function onChangeSort(name) {
@@ -136,6 +148,15 @@ const PageDisk = () => {
         }
     }
 
+    async function downloadFolder() {
+        await downloadPublicFolder(linkId)
+    }
+
+    function openShareModal() {
+        console.log(selectFiles)
+        setShowShareFiles(true)
+    }
+
     return (
         <div>
             {error_selector.length > 0 &&
@@ -149,8 +170,13 @@ const PageDisk = () => {
                 isShow={showCreateDir}
                 currentDir={currentDir}
             />
+            <NewShareFilesPopup
+                closePopup={closeShareModal}
+                isShow={showShareFiles}
+                files={selectFiles}
+            />
             <Uploader/>
-            <Page>
+            <Page isShowNavbar={props.isShowNavbar}>
                 {dragEnter === false ?
                     <div className="disk"
                          onDragEnter={dragEnterHandler}
@@ -166,6 +192,13 @@ const PageDisk = () => {
                                                 <div onClick={() => backClickHandler()}><FontAwesome id="arrow-left"/>
                                                 </div>
                                             </Col>
+                                            {isPublic===true && linkId !== 0  &&
+                                                <Col xs={"auto"}>
+                                                    <div className="d-flex back-btn" onClick={()=>downloadFolder()}>
+                                                        <FontAwesome id="download"/> Скачать
+                                                    </div>
+                                                </Col>
+                                            }
                                             {isPublic === false &&
                                                 <Col xs={"auto"}>
                                                     <div onClick={() => createDirHandler()}
@@ -186,8 +219,10 @@ const PageDisk = () => {
                                             }
                                             {isPublic === false &&
                                                 selectFiles.length > 0 &&
-                                                <Col xs={"auto"} className="d-flex">
-                                                    <FontAwesome id={"share"}/> Поделиться
+                                                <Col xs={"auto"} >
+                                                    <div className="d-flex create-dir" onClick={()=>openShareModal()}>
+                                                        <FontAwesome id={"share"}/> Поделиться
+                                                    </div>
                                                 </Col>
                                             }
                                         </Row>
@@ -245,5 +280,9 @@ const PageDisk = () => {
         </div>
     );
 };
+
+PageDisk.defaultProps={
+    isShowNavbar: true
+}
 
 export default PageDisk;

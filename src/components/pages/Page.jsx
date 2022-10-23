@@ -18,11 +18,17 @@ const Page = (props) => {
 
     return (
         <div >
-            <Navbar/>
+            {props.isShowNavbar === true &&
+                <Navbar/>
+            }
 
             {props.children}
         </div>
     );
 };
+
+Page.defaultProps={
+    isShowNavbar: true
+}
 
 export default Page;

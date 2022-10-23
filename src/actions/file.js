@@ -5,6 +5,8 @@ import {getAuth} from "../utils/utils";
 import {addNotification, delNotification} from "../reducers/notificationReducer";
 import {addUploadFile, changeUploadFile, showUploader} from "../reducers/uploadReducer";
 import {hideLoader, showLoader} from "../reducers/appReducer";
+import b64ToBlob from "b64-to-blob";
+import fileSaver from "file-saver/dist/FileSaver";
 
 const FILE = "file"
 const FOLDER = "dir"
@@ -41,6 +43,23 @@ export function getFiles(dirId, sort, search, isPublic, linkId) {
 /*export async function preview(id, u_id){
     return axios.get())
 }*/
+
+export function createShareFiles(files, name){
+        return axios.post(API.FILES.CREATE_SHARE_DIR(),
+            {
+                filesId:files,
+                name: name
+            },{headers: getAuth()}
+        ).then(value => {
+            console.log("ID LINK: ", value.data.idLink)
+            return value.data.idLink
+        }).catch(error => {
+            const notification = {
+                type: "error",
+                message: "Error"
+            }
+        })
+}
 
 export function createDir(dirId, name) {
     return async dispatch => {
@@ -133,6 +152,12 @@ export async function downloadFile(file) {
     } else {
 
     }
+}
+
+export async function downloadPublicFolder(linkId) {
+    window.open(API.FILES.DOWNLOAD_PUBLIC_ALL({
+        linkId
+    }), "_blank")
 }
 
 export function deleteFile(id) {
