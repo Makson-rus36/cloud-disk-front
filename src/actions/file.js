@@ -5,19 +5,33 @@ import {getAuth} from "../utils/utils";
 import {addNotification, delNotification} from "../reducers/notificationReducer";
 import {addUploadFile, changeUploadFile, showUploader} from "../reducers/uploadReducer";
 import {hideLoader, showLoader} from "../reducers/appReducer";
+import b64ToBlob from "b64-to-blob";
+import fileSaver from "file-saver/dist/FileSaver";
 
 const FILE = "file"
 const FOLDER = "dir"
 
-export function getFiles(dirId, sort, search) {
+export function getFiles(dirId, sort, search, isPublic, linkId) {
     return async dispatch => {
         dispatch(showLoader())
-        return axios.get(API.FILES.FETCH_FILES({
-            parent: dirId,
-            sort: sort.name,
-            sortDirection: sort.sortDirection,
-            search: search
-        }), {headers: getAuth()})
+        let url = ""
+        if(isPublic===true){
+            url = API.FILES.FETCH_FILES_PUBLIC({
+                parent: dirId,
+                sort: sort.name,
+                sortDirection: sort.sortDirection,
+                search: search,
+                linkId: linkId
+            })
+        }else{
+            url = API.FILES.FETCH_FILES({
+                parent: dirId,
+                sort: sort.name,
+                sortDirection: sort.sortDirection,
+                search: search
+            })
+        }
+        return axios.get(url, {headers: getAuth()})
             .then(value => {
                 dispatch(setFiles(value.data))
             }).finally(f=>{
@@ -29,6 +43,23 @@ export function getFiles(dirId, sort, search) {
 /*export async function preview(id, u_id){
     return axios.get())
 }*/
+
+export function createShareFiles(files, name){
+        return axios.post(API.FILES.CREATE_SHARE_DIR(),
+            {
+                filesId:files,
+                name: name
+            },{headers: getAuth()}
+        ).then(value => {
+            console.log("ID LINK: ", value.data.idLink)
+            return value.data.idLink
+        }).catch(error => {
+            const notification = {
+                type: "error",
+                message: "Error"
+            }
+        })
+}
 
 export function createDir(dirId, name) {
     return async dispatch => {
@@ -121,6 +152,12 @@ export async function downloadFile(file) {
     } else {
 
     }
+}
+
+export async function downloadPublicFolder(linkId) {
+    window.open(API.FILES.DOWNLOAD_PUBLIC_ALL({
+        linkId
+    }), "_blank")
 }
 
 export function deleteFile(id) {

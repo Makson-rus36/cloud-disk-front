@@ -7,7 +7,7 @@ const Button = (props) => {
             <button
                 onClick={props.onClick}
                 disabled={props.disabled}
-                className="btn btn-primary">{props.text}
+                className={props.btn_success?"btn btn-success":"btn btn-primary"}>{props.text}
             </button>
         </div>
     );
@@ -16,7 +16,8 @@ Button.propTypes = {
     className: PropTypes.string,
     text: PropTypes.string,
     disabled: PropTypes.bool,
-    onClick: PropTypes.func
+    onClick: PropTypes.func,
+    btn_success: PropTypes.bool,
 }
 
 export default Button;
