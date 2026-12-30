@@ -6,14 +6,11 @@ import {Col, Container, Row} from "reactstrap";
 import FontAwesome from "../common/FontAwesome";
 import FileList from "../disk/fileList/FileList";
 import NewFilePopup from "../disk/NewFilePopup";
-import {setCurrentDir, setViewList, setViewPlate} from "../../reducers/fileReducer";
+import {pushToStack, setCurrentDir, setViewList, setViewPlate} from "../../reducers/fileReducer";
 import Uploader from "../disk/uploader/Uploader";
 import Input from "../common/Input";
 import _debounce from 'lodash/debounce';
 import {useLocation} from "react-router-dom";
-import b64ToBlob from "b64-to-blob";
-import fileSaver from "file-saver";
-import {value} from "lodash/seq";
 import NewShareFilesPopup from "../disk/NewShareFilesPopup";
 
 
@@ -42,14 +39,14 @@ const PageDisk = (props) => {
     const [search, setSearchText] = useState("")
 
     useEffect(() => {
-            dispatch(getFiles(currentDir, sort, search, isPublic, linkId))
+        dispatch(getFiles(currentDir, sort, search, isPublic, linkId))
     }, [currentDir, sort, user, isPublic, linkId])
 
     function createDirHandler() {
         setShowCreateDir(!showCreateDir)
     }
 
-    function showShareModal(){
+    function showShareModal() {
         setShowShareFiles(!showShareFiles)
     }
 
@@ -61,7 +58,7 @@ const PageDisk = (props) => {
         setShowCreateDir(!showCreateDir)
     }
 
-    function closeShareModal(){
+    function closeShareModal() {
         setShowShareFiles(!showShareFiles)
     }
 
@@ -86,6 +83,36 @@ const PageDisk = (props) => {
         debounceFn(currentDir, sort, value);
     }
 
+    function getPath() {
+        return (<div className={"path-folder-container"}>
+            {currentDir === null &&
+                <div className={"active"}>Мои файлы</div>
+            }
+            {currentDir !== null &&
+                dirStack.map((dir, index) => {
+                        if (dir!==null && dirStack.findIndex(d=>d!==null && d.id===dir.id)===-1) {
+                            function openDirHandler() {
+                                dispatch(pushToStack(currentDir))
+                                dispatch(setCurrentDir({id: dir.id, name: dir.name}))
+                            }
+
+                            if (dir === null)
+                                return (<div><span>Мои файлы</span><span className={"delimetr"}>></span></div>)
+                            return (
+                                <div><span onClick={() => openDirHandler()}>{dir.name}</span><span
+                                    className={"delimetr"}>></span></div>
+                            )
+                        }
+                    }
+                )
+            }
+            {
+                currentDir !== null &&
+                <div className={"active"}>{currentDir.name}</div>
+            }
+        </div>)
+    }
+
 
     function backClickHandler() {
         const backDirId = dirStack.pop()
@@ -95,7 +122,7 @@ const PageDisk = (props) => {
     function uploadFileHandler(event) {
         const files = [...event.target.files]
         files.forEach(file => {
-            dispatch(uploadFile(file, currentDir))
+            dispatch(uploadFile(file, currentDir ? currentDir.id : currentDir))
         })
     }
 
@@ -123,7 +150,7 @@ const PageDisk = (props) => {
         let files = [...event.dataTransfer.files]
         setDragEnter(false)
         files.forEach(file => {
-            dispatch(uploadFile(file, currentDir))
+            dispatch(uploadFile(file, currentDir ? currentDir.id : currentDir))
         })
 
     }
@@ -192,9 +219,9 @@ const PageDisk = (props) => {
                                                 <div onClick={() => backClickHandler()}><FontAwesome id="arrow-left"/>
                                                 </div>
                                             </Col>
-                                            {isPublic===true && linkId !== 0  &&
+                                            {isPublic === true && linkId !== 0 &&
                                                 <Col xs={"auto"}>
-                                                    <div className="d-flex back-btn" onClick={()=>downloadFolder()}>
+                                                    <div className="d-flex back-btn" onClick={() => downloadFolder()}>
                                                         <FontAwesome id="download"/> Скачать
                                                     </div>
                                                 </Col>
@@ -219,8 +246,8 @@ const PageDisk = (props) => {
                                             }
                                             {isPublic === false &&
                                                 selectFiles.length > 0 &&
-                                                <Col xs={"auto"} >
-                                                    <div className="d-flex create-dir" onClick={()=>openShareModal()}>
+                                                <Col xs={"auto"}>
+                                                    <div className="d-flex create-dir" onClick={() => openShareModal()}>
                                                         <FontAwesome id={"share"}/> Поделиться
                                                     </div>
                                                 </Col>
@@ -256,6 +283,11 @@ const PageDisk = (props) => {
                             </Row>
                             <Row>
                                 <Col xs={12}>
+                                    {getPath()}
+                                </Col>
+                            </Row>
+                            <Row>
+                                <Col xs={12}>
                                     <FileList loader={loader}
                                               files={files}
                                               sort={sort}
@@ -281,7 +313,7 @@ const PageDisk = (props) => {
     );
 };
 
-PageDisk.defaultProps={
+PageDisk.defaultProps = {
     isShowNavbar: true
 }
 

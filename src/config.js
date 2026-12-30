@@ -5,8 +5,8 @@ const production = {
 };
 
 const development = {
-    selfEndpoint: 'http://192.168.0.195:3000',
-    endpoint: 'http://192.168.0.195:5000',
+    selfEndpoint: 'http://localhost:3000',
+    endpoint: 'http://localhost:5000',
 
 };
 const env = isProd ? production : development;

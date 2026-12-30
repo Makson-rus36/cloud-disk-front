@@ -25,7 +25,7 @@ const File = (props) => {
     function openDirHandler() {
         if (props.type === 'dir') {
             dispatch(pushToStack(currentDir))
-            dispatch(setCurrentDir(props._id))
+            dispatch(setCurrentDir({id: props._id, name: props.name}))
         }
     }
 

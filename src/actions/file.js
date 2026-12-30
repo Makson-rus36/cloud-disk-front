@@ -17,7 +17,7 @@ export function getFiles(dirId, sort, search, isPublic, linkId) {
         let url = ""
         if(isPublic===true){
             url = API.FILES.FETCH_FILES_PUBLIC({
-                parent: dirId,
+                parent: dirId?dirId.id:null,
                 sort: sort.name,
                 sortDirection: sort.sortDirection,
                 search: search,
@@ -25,7 +25,7 @@ export function getFiles(dirId, sort, search, isPublic, linkId) {
             })
         }else{
             url = API.FILES.FETCH_FILES({
-                parent: dirId,
+                parent: dirId?dirId.id:null,
                 sort: sort.name,
                 sortDirection: sort.sortDirection,
                 search: search
@@ -97,9 +97,11 @@ export function uploadFile(file, dirId) {
     return async dispatch => {
         const formData = new FormData()
         formData.append("file", file)
+        formData.append("fileName", encodeURI(file.name))
         if (dirId) {
             formData.append("parent", dirId)
         }
+
         const uploadFile = {name: file.name, progress: 0, id: Date.now()}
         dispatch(showUploader())
         dispatch(addUploadFile(uploadFile))
@@ -117,7 +119,7 @@ export function uploadFile(file, dirId) {
             dispatch(addFile(value.data))
             const notification = {
                 type: "success",
-                message: value.data.type === "dir" ? `Папка ${value.data.name} создана успешно` : `Файл ${value.data.name} создан успешно`
+                message: value.data.type === "dir" ? `Папка ${value.data.name} создана успешно` : `Файл ${(value.data.name)} создан успешно`
             }
             dispatch(addNotification(notification))
             setTimeout(() => {

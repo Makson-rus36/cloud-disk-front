@@ -1,5 +1,5 @@
 import Navbar from "./navbar/Navbar";
-import {BrowserRouter, Route, Routes, useLocation} from "react-router-dom";
+import {BrowserRouter, Route, Routes, useLocation, useNavigate} from "react-router-dom";
 import Registration from "./auth/registration/Registration";
 import Login from "./auth/login/Login";
 import {URL_ROUTES} from "../utils/routes";

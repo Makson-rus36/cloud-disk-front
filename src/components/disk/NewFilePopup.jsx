@@ -10,7 +10,7 @@ const NewFilePopup = (props) => {
     const [value, setValue] = useState("")
     const dispatch = useDispatch()
     const createFile = () => {
-        dispatch(createDir(props.currentDir, value))
+        dispatch(createDir(props.currentDir?props.currentDir.id:null, value))
         setValue("")
         props.closePopup()
     }
